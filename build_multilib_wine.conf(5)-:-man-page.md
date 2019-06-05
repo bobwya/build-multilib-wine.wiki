@@ -196,7 +196,7 @@ Please report issues at: [Github: bobwya/build-multilib-wine Issues](https://git
 
 # Authors
 
-  Written by Robert Walker <bob.mt.wya@gmail.com>
+  Written by Robert Walker &lt;[bob.mt.wya@gmail.com](mailto:bob.mt.wya@gmail.com)&gt;
 
 # Files
 
