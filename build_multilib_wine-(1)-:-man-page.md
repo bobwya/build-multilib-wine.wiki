@@ -109,11 +109,13 @@ supports various simple commands. *Note:* build phase options can only be combin
 
 * **setup-chroot**  
   Setup the 32-bit and 64-bit (Schroot) Chroot Environments.
-  This command also installs the Debian / Ubuntu™ base development libraries for Wine, in the dual Chroot Environments.  
+  This command also installs the Debian / Ubuntu™ base development libraries for Wine, in the dual Chroot Environments.
+  
   *Note*: this command runs as **root**.
 
 * **upgrade-chroot**  
-  Upgrade the packages installed to the 32-bit and 64-bit (Schroot) Chroot Environments.  
+  Upgrade the packages installed to the 32-bit and 64-bit (Schroot) Chroot Environments.
+  
   *Note*: this command runs as **root**.
 
 * **version**  
@@ -122,8 +124,10 @@ supports various simple commands. *Note:* build phase options can only be combin
 ## (1)-(5)
 
 * **build-all**    
-  Meta-command, alias for the sequence of commands: **src-fetch** **src-prepare** **src-configure** **src-compile** **src-install**  
-  (for further information, see below)  
+  Meta-command, alias for the sequence of commands:    
+      **src-fetch** **src-prepare** **src-configure** **src-compile** **src-install**  
+  (for further information, see below)
+  
   *Note*: this command runs as **root**.
 
 ## (1)
@@ -136,21 +140,24 @@ supports various simple commands. *Note:* build phase options can only be combin
 
 * **src-prepare**    
   Run source prepare phase. During this phase, base patches are applied and (BASH/sed) configuration file alterations are made.
-  In addition, during this phase, the Wine Staging patchset and any (specified) user patchsets are applied.  
+  In addition, during this phase, the Wine Staging patchset and any (specified) user patchsets are applied.
+  
   *Note*: this command runs as **root**.
 
 ## (3)
 
 * **src-configure**    
   Run source configure phase. This phase is executed once in 32-bit Chroot environment: wine32-tools ; and once in the 64-bit Chroot environment: wine64  
-  *Note*: running the configure phase for the 32-bit Chroot: wine32 ; is deferred to the end of the next (src-compile) phase.  
+  *Note*: running the configure phase for the 32-bit Chroot: wine32 ; is deferred to the end of the next (src-compile) phase.
+  
   *Note*: this command runs as **root**.
 
 ## (4)
 
 * **src-compile**    
   Run source compile phase. This phase is executed once in 32-bit Chroot environment: wine32-tools ; and once in the 64-bit Chroot environment: wine64
-  The (deferred) configure phase for the 32-bit Chroot directory: wine32 ; is run first in this phase. Then the build directory: wine32 ; is compiled.  
+  The (deferred) configure phase for the 32-bit Chroot directory: wine32 ; is run first in this phase. Then the build directory: wine32 ; is compiled.
+   
   *Note*: this command runs as **root**.
 
 ## (5)
@@ -158,7 +165,8 @@ supports various simple commands. *Note:* build phase options can only be combin
 * **src-install**    
   Run source install phase. This phase is executed once for the 32-bit Chroot environment: wine32 ; and once for the 64-bit Chroot environment directory: wine64  
   *Note*: the install prefix must be a subdirectory of the user's *HOME* directory.
-  This is because the *HOME* directory is a writeable mountpoint, accessible within both Schroot environments.  
+  This is because the *HOME* directory is a writeable mountpoint, accessible within both Schroot environments.
+  
   *Note*: this command runs as **root**.
 
 # Author
